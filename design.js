@@ -2,9 +2,15 @@ const language = document.querySelector('.language');
 const volume = document.querySelector('#volume');
 const estimate = document.querySelector('#estimate');
 const waterYield = document.querySelector('#yield');
+const form = document.querySelector('#shipment-estimator');
+const customFields = document.querySelector('#custom-fields');
+const customVolume = document.querySelector('#custom-volume');
+const volumeError = document.querySelector('#volume-error');
+const estimateResult = document.querySelector('#estimate-result');
 const density = 917;
 const exchangeRate = 82.7937;
 const pricePerCubicMetre = 53.75 * density * 5 / exchangeRate;
+let customSubmitted = false;
 
 const fields = Array.from(document.querySelectorAll('[data-en], [data-en-label], [data-en-alt]')).flatMap(element =>
   [
@@ -22,12 +28,29 @@ const fields = Array.from(document.querySelectorAll('[data-en], [data-en-label],
 function updateEstimate() {
   const english = document.documentElement.lang === 'en';
   const locale = english ? 'en-US' : 'ru-RU';
-  const cubicMetres = Number(volume.value);
+  const isCustom = volume.value === 'custom';
+  const input = customVolume.value.trim();
+  const cubicMetres = isCustom ? Number(input.replace(',', '.')) : Number(volume.value);
+  const subtotal = cubicMetres * pricePerCubicMetre;
+  const inputValid = /^\d+(?:[.,]\d{1,3})?$/.test(input)
+    && cubicMetres > 0 && subtotal <= Number.MAX_SAFE_INTEGER / 100;
+  const showError = isCustom && customSubmitted && !inputValid;
+  customFields.hidden = !isCustom;
+  customVolume.setAttribute('aria-invalid', String(showError));
+  volumeError.textContent = showError
+    ? (english ? 'Enter a positive volume with up to three decimal places, for example 0.75.' : 'Введите положительный объём с точностью до трёх знаков, например 0,75.')
+    : '';
+  estimateResult.hidden = isCustom && (!customSubmitted || !inputValid);
+  if (estimateResult.hidden) {
+    estimate.textContent = '';
+    waterYield.textContent = '';
+    return;
+  }
   const price = new Intl.NumberFormat(locale, {
     style: 'currency',
     currency: 'USD',
     currencyDisplay: 'code',
-  }).format(cubicMetres * pricePerCubicMetre);
+  }).format(subtotal);
   const litres = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(cubicMetres * density);
   estimate.textContent = price;
   waterYield.textContent = english ? `About ${litres} L of meltwater before losses` : `Около ${litres} л воды до потерь`;
@@ -52,10 +75,24 @@ function setLanguage(code) {
 }
 
 language.addEventListener('click', () => setLanguage(document.documentElement.lang === 'ru' ? 'en' : 'ru'));
-volume.addEventListener('change', updateEstimate);
+volume.addEventListener('change', () => {
+  customSubmitted = false;
+  updateEstimate();
+});
+customVolume.addEventListener('input', () => {
+  customSubmitted = false;
+  updateEstimate();
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  customSubmitted = true;
+  updateEstimate();
+  if (customVolume.getAttribute('aria-invalid') === 'true') customVolume.focus();
+});
 for (const link of document.querySelectorAll('[data-volume]')) {
   link.addEventListener('click', () => {
     volume.value = link.dataset.volume;
+    customSubmitted = false;
     updateEstimate();
   });
 }

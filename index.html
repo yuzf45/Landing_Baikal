@@ -110,10 +110,21 @@
         <p data-en="The premium reflects documented provenance, batch testing, specialised packaging and traceability. Packaging and logistics are quoted by route.">Премия за документированное происхождение, испытания партий, специальную фасовку и прослеживаемость. Тару и логистику рассчитываем по маршруту.</p>
       </div>
       <div class="price">
-        <label for="volume" data-en="Volume of solid ice">Объём сплошного льда</label>
-        <select id="volume"><option value="1" data-en="1 m³">1 м³</option><option value="0.5" data-en="0.5 m³ · pallet module">0,5 м³ · палетный модуль</option><option value="2" data-en="2 m³ · pilot batch">2 м³ · пилотная партия</option></select>
-        <output for="volume" id="estimate" aria-live="polite">2 976,60 USD</output>
-        <p id="yield">Около 917 л воды до потерь</p>
+        <form id="shipment-estimator" novalidate>
+          <label for="volume" data-en="Volume of solid ice">Объём сплошного льда</label>
+          <select id="volume"><option value="1" data-en="1 m³">1 м³</option><option value="0.5" data-en="0.5 m³ · pallet module">0,5 м³ · палетный модуль</option><option value="2" data-en="2 m³ · pilot batch">2 м³ · пилотная партия</option><option value="custom" data-en="Custom volume">Свой объём</option></select>
+          <div class="custom-volume" id="custom-fields" hidden>
+            <label for="custom-volume" data-en="Enter the volume in cubic metres">Введите объём в кубометрах</label>
+            <input id="custom-volume" type="text" inputmode="decimal" autocomplete="off" aria-describedby="volume-hint volume-error">
+            <p class="note" id="volume-hint" data-en="Use up to three decimal places, for example 0.75.">До трёх знаков после запятой, например 0,75.</p>
+            <button type="submit" class="button" data-en="Calculate">Рассчитать</button>
+          </div>
+          <p id="volume-error" class="volume-error" role="alert"></p>
+          <div id="estimate-result">
+            <output for="volume custom-volume" id="estimate" aria-live="polite">2 976,60 USD</output>
+            <p id="yield">Около 917 л воды до потерь</p>
+          </div>
+        </form>
         <dl class="price-scope">
           <div><dt data-en="Included in this estimate">В расчёте</dt><dd data-en="Ice at the selected volume">Лёд выбранного объёма</dd></div>
           <div><dt data-en="Quoted separately">Рассчитываются отдельно</dt><dd data-en="Shipping and returnable containers">Доставка и оборотная тара</dd></div>
