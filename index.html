@@ -21,12 +21,9 @@
   </header>
   <main>
     <section class="hero" id="top" aria-labelledby="headline">
-      <div class="hero-art detail-scene">
-        <picture class="hero-visual"><img src="assets/depth.jpg" alt="Художественная визуализация прозрачного блока льда на зимнем Байкале" data-en-alt="Concept image of a clear block of ice on frozen Lake Baikal" fetchpriority="high"></picture>
-        <button class="detail-point hero-point" type="button" aria-pressed="false" aria-label="Увеличить трещины во льду" data-en-label="Magnify the fractures in the ice">
-          <span aria-hidden="true" data-en="Ice fractures">Трещины во льду</span>
-        </button>
-      </div>
+      <button type="button" aria-label="Погрузиться в лёд или вернуться к общему виду" data-en-label="Explore the ice or return to the full view" class="hero-art detail-scene">
+        <span class="hero-visual"><img src="assets/depth.jpg" alt="Художественная визуализация прозрачного блока льда на зимнем Байкале" data-en-alt="Concept image of a clear block of ice on frozen Lake Baikal" fetchpriority="high"><img class="ice-interior" src="assets/inside.png" alt="" decoding="async"></span>
+      </button>
       <div class="hero-copy">
         <p class="eyebrow" data-en="EASTERN SIBERIA · ICE MADE FROM LAKE BAIKAL WATER">ВОСТОЧНАЯ СИБИРЬ · ЛЁД ИЗ ВОДЫ БАЙКАЛА</p>
         <h1 id="headline"><span data-en="Baikal">Байкал</span><br><span data-en="in every">в каждом</span><br><span data-en="crystal.">кристалле.</span></h1>
@@ -36,20 +33,16 @@
           <a class="button button-outline" href="#formats" data-en="Explore packaging">Выбрать упаковку</a>
         </div>
       </div>
-      <p class="hero-credit" data-en="Product concept · artistic rendering">Концепт продукта · визуализация</p>
+      <p class="hero-credit" data-en="Click or scroll to explore the ice · Concept image">Нажмите или прокрутите, чтобы заглянуть внутрь льда · Визуализация</p>
     </section>
     <section class="section formats" id="formats">
       <p class="eyebrow" data-en="THE RANGE">ЛИНЕЙКА</p>
       <h2 data-en="From a single piece to a full pallet.">От брикета до палеты.</h2>
       <figure>
-        <div class="package-art detail-scene">
+        <button type="button" aria-label="Изменить масштаб упаковки" data-en-label="Zoom packaging" class="package-art detail-scene">
           <img src="assets/packs.jpg" alt="Концепты упаковки: пакет для брикета, подарочная коробка, термобокс для кухни и палетный контейнер" data-en-alt="Packaging concepts: sealed sachet, gift box, insulated kitchen case and pallet container" width="1536" height="1024" loading="lazy">
-          <button class="detail-point" style="--x:7%; --y:75%" type="button" aria-pressed="false" aria-controls="pack-single" aria-label="Увеличить отрывной край пакета" data-en-label="Magnify the sachet’s tear edge"><span aria-hidden="true" data-en="50 g · Tear edge">50 г · Отрывной край</span></button>
-          <button class="detail-point" style="--x:26%; --y:78%" type="button" aria-pressed="false" aria-controls="pack-home" aria-label="Увеличить фасовку в коробке" data-en-label="Magnify the wrapped pieces in the box"><span aria-hidden="true" data-en="500 g · Wrapped pieces">500 г · Брикеты в пакетах</span></button>
-          <button class="detail-point" style="--x:51%; --y:65%" type="button" aria-pressed="false" aria-controls="pack-kitchen" aria-label="Увеличить вкладыш термобокса" data-en-label="Magnify the liner in the insulated case"><span aria-hidden="true" data-en="5 kg · Case liner">5 кг · Вкладыш термобокса</span></button>
-          <button class="detail-point" style="--x:80%; --y:58%" type="button" aria-pressed="false" aria-controls="pack-pallet" aria-label="Увеличить секции льда в модуле" data-en-label="Magnify the ice sections in the pallet module"><span aria-hidden="true" data-en="0.5 m³ · Pallet sections">0,5 м³ · Секции модуля</span></button>
-        </div>
-        <figcaption data-en="Packaging concepts shown out of scale. Hover over or tap a plus sign to take a closer look.">Концепты упаковки показаны в условном масштабе. Наведите курсор на знак «+» или коснитесь его, чтобы рассмотреть деталь.</figcaption>
+        </button>
+        <figcaption data-en="Packaging concepts shown out of scale. Use the mouse wheel or tap the image to zoom.">Концепты упаковки показаны в условном масштабе. Меняйте масштаб колёсиком мыши или касанием изображения.</figcaption>
       </figure>
       <div class="format-grid">
         <article id="pack-single"><p class="format-size" data-en="50 g">50 г</p><h3 data-en="For one glass">На один бокал</h3><p data-en="One piece in a sealed, easy-tear sachet. About 50 mL of water when melted.">Один брикет в запаянном пакете с отрывным краем. Около 50 мл воды после таяния.</p></article>
@@ -67,7 +60,7 @@
         <article><h3 data-en="Drinks with no added sugar">Напитки без добавления сахара</h3><p data-en="Chill water and unsweetened tea. Use a 50 g piece to measure the water for a recipe.">Охладите воду или несладкий чай. Брикет на 50 г поможет отмерить воду для рецепта.</p></article>
       </div>
       </div>
-      <img class="gastro-image" src="assets/glass.jpg" width="1536" height="1024" loading="lazy" alt="Прозрачный фигурный лёд и хрустальный бокал" data-en-alt="Sculpted clear ice and a crystal glass">
+      <button class="detail-scene" type="button" aria-label="Изменить масштаб бокала" data-en-label="Zoom the glass"><img class="gastro-image" src="assets/glass.jpg" width="1536" height="1024" loading="lazy" alt="Прозрачный фигурный лёд и хрустальный бокал" data-en-alt="Sculpted clear ice and a crystal glass"></button>
     </section>
     <section class="section origin" id="origin">
       <div>

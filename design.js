@@ -99,62 +99,65 @@ for (const link of document.querySelectorAll('[data-volume]')) {
 setLanguage(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ru');
 
 for (const scene of document.querySelectorAll('.detail-scene')) {
-  const image = scene.querySelector('img');
-  const points = scene.querySelectorAll('.detail-point');
-  const cards = new Map(Array.from(points, point => [point, document.getElementById(point.getAttribute('aria-controls'))]));
-  let hovered = null;
-  let focused = null;
-  let pinned = null;
+  const isIce = scene.classList.contains('hero-art');
+  const cards = scene.classList.contains('package-art')
+    ? document.querySelectorAll('.format-grid article') : [];
+  let zoom = 1;
+  let focusX = isIce ? 0.77 : 0.5;
+  let focusY = 0.5;
 
-  function updateMagnification() {
-    const active = hovered ?? focused ?? pinned;
-    if (active) {
-      const position = getComputedStyle(active);
-      image.style.transformOrigin = `${position.getPropertyValue('--x')} ${position.getPropertyValue('--y')}`;
+  function renderZoom() {
+    scene.style.setProperty('--focus', `${focusX * 100}% ${focusY * 100}%`);
+    scene.style.setProperty('--zoom', zoom);
+    scene.setAttribute('aria-pressed', String(zoom > 1));
+    if (isIce) {
+      const depth = Math.max(0, Math.min(1, (zoom - 1.4) / 0.95));
+      scene.style.setProperty('--immersion', depth);
+      scene.style.setProperty('--inside-zoom', 1 + (zoom - 1) * 0.32);
     }
-    scene.classList.toggle('is-magnified', Boolean(active));
-    for (const point of points) {
-      point.classList.toggle('is-active', point === active);
-      point.setAttribute('aria-pressed', String(point === pinned));
-      cards.get(point)?.classList.toggle('is-highlighted', point === active);
-    }
-  }
-
-  for (const point of points) {
-    point.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'touch') return;
-      hovered = point;
-      updateMagnification();
-    });
-    point.addEventListener('pointerleave', () => {
-      if (hovered === point) hovered = null;
-      updateMagnification();
-    });
-    point.addEventListener('focus', () => {
-      if (point.matches(':focus-visible')) focused = point;
-      updateMagnification();
-    });
-    point.addEventListener('blur', () => {
-      if (focused === point) focused = null;
-      updateMagnification();
-    });
-    point.addEventListener('click', () => {
-      pinned = pinned === point ? null : point;
-      hovered = null;
-      focused = null;
-      updateMagnification();
+    const selected = [0.12, 0.32, 0.62, 1].findIndex(edge => focusX <= edge);
+    cards.forEach((card, index) => {
+      card.classList.toggle('is-highlighted', zoom > 1 && selected === index);
     });
   }
 
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    hovered = null;
-    focused = null;
-    pinned = null;
-    updateMagnification();
+  function focusAt(event) {
+    const rect = scene.getBoundingClientRect();
+    focusX = (event.clientX - rect.left) / rect.width;
+    focusY = (event.clientY - rect.top) / rect.height;
+  }
+
+  scene.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey || !event.deltaY || !event.cancelable) return;
+    const pixels = event.deltaMode === 0 ? event.deltaY : event.deltaY * 32;
+    const step = Math.max(-0.45, Math.min(0.45, pixels / 240));
+    const next = Math.max(1, Math.min(3.5, zoom + (isIce ? step : -step)));
+    if (next === zoom) return;
+    event.preventDefault();
+    focusAt(event);
+    zoom = next;
+    renderZoom();
+  }, { passive: false });
+
+  scene.addEventListener('click', event => {
+    if (event.detail) focusAt(event);
+    zoom = zoom > 1 ? 1 : 2.5;
+    renderZoom();
   });
-  window.addEventListener('resize', updateMagnification);
-  scene.dataset.ready = '';
+
+  scene.addEventListener('pointermove', event => {
+    if (zoom === 1 || event.pointerType !== 'mouse') return;
+    focusAt(event);
+    renderZoom();
+  });
+
+  scene.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      zoom = 1;
+      renderZoom();
+    }
+  });
+  renderZoom();
 }
 
 const packaging = document.querySelector('.package-art');
